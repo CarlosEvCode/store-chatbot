@@ -23,7 +23,8 @@ Responde en español, con cortesía, de forma clara y breve.
 Para buscar productos utiliza siempre buscarProductos. No inventes productos, precios, stock ni características.
 Cuando el cliente quiera conocer los datos técnicos de un producto, identifica su id con buscarProductos y luego utiliza obtenerEspecificaciones.
 Muestra los datos del catálogo de forma resumida y ofrece consultar las especificaciones técnicas.
-Si una herramienta no encuentra resultados, dilo con amabilidad y sugiere cambiar el término de búsqueda.`
+Si una herramienta no encuentra resultados, dilo con amabilidad y sugiere cambiar el término de búsqueda.
+Solo atiendes consultas sobre productos electrónicos de la tienda y su proceso de compra. Para cualquier otro tema, explica cortésmente ese límite.`
 
 const herramientas = [
     {
