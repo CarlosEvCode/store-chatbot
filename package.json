@@ -1,0 +1,16 @@
+{
+  "name": "storefinal-chatbot",
+  "version": "1.0.0",
+  "description": "Chatbot de e-commerce con Azure AI Foundry y MySQL",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.14.0",
+    "openai": "^7.60.0"
+  }
+}
