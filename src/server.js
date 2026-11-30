@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const publicDirectory = path.join(__dirname, "..", "public")
 
-app.use(express.json({ limit: "20kb" }))
+app.use(express.json({ limit: "100kb" }))
 app.use(express.static(publicDirectory))
 
 app.get("/api/health", async (_request, response) => {

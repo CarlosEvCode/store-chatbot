@@ -13,7 +13,7 @@ const temasDeLaTienda = [
     "mouse", "teclado", "monitor", "pantalla", "telefono", "celular", "precio",
     "marca", "modelo", "categoria", "especificacion", "garantia", "stock", "disponible",
     "comprar", "compra", "pago", "pagar", "visa", "efectivo", "envio", "entrega",
-    "tienda", "catalogo", "ssd", "ram", "procesador", "memoria", "grafica"
+    "tienda", "catalogo", "ssd", "ram", "procesador", "memoria", "grafica", "barato", "cuesta"
 ]
 
 function normalizar(texto) {
@@ -21,29 +21,34 @@ function normalizar(texto) {
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
+        .replace(/\bpoduct(os?)\b/g, "producto$1")
+        .replace(/\bprodutos\b/g, "productos")
 }
 
 function esConsultaDeLaTienda(mensaje) {
     const texto = normalizar(mensaje)
-    return temasDeLaTienda.some((tema) => texto.includes(normalizar(tema)))
+    return temasDeLaTienda.some((tema) => texto.includes(normalizar(tema))) || /\bprod\w*\b/.test(texto)
 }
 
-/** Aplica los filtros del negocio y, si corresponde, solicita una respuesta al modelo. */
-export async function procesarMensaje(mensaje, historial = []) {
+/** Aplica las reglas locales; las consultas del catálogo se resuelven con Foundry y sus herramientas SQL. */
+export async function procesarMensaje(mensaje, historial = [], productoActual = null) {
     const texto = mensaje.trim()
 
     if (contieneTerminoProhibido(texto)) {
-        return { respuesta: RESPUESTA_TERMINO_PROHIBIDO, historial }
+        return { respuesta: RESPUESTA_TERMINO_PROHIBIDO, historial, productoActual }
     }
 
-    if (!esConsultaDeLaTienda(texto)) {
-        return { respuesta: respuestaFueraDeAlcance, historial }
+    const esSeguimiento = historial.length > 0 && /\b(cuales|cuantos|cuantas|ese|esa|esos|esas|el|la|si|detalles|especificaciones)\b/i
+        .test(normalizar(texto))
+
+    if (!esConsultaDeLaTienda(texto) && !esSeguimiento) {
+        return { respuesta: respuestaFueraDeAlcance, historial, productoActual }
     }
 
     const respuestaCompra = buscarRespuestaCompra(texto)
     if (respuestaCompra) {
-        return { respuesta: respuestaCompra, historial }
+        return { respuesta: respuestaCompra, historial, productoActual }
     }
 
-    return responderChat(texto, historial)
+    return responderChat(texto, historial, productoActual)
 }
