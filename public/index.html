@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Asistente virtual de StoreFinal para consultar productos electrónicos." />
+        <title>StoreFinal · Asistente</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <main class="chat">
+            <header class="cabecera">
+                <div class="marca">
+                    <span class="marca-icono" aria-hidden="true">S</span>
+                    <div>
+                        <p class="sobrelinea">STORE FINAL</p>
+                        <h1>Asistente de tienda</h1>
+                    </div>
+                </div>
+                <span class="estado-conexion" id="estado-conexion">
+                    <span class="punto" aria-hidden="true"></span>
+                    Conectando
+                </span>
+            </header>
+
+            <section class="conversacion" id="conversacion" aria-live="polite" aria-label="Conversación">
+                <div class="bienvenida" id="bienvenida">
+                    <p class="sobrelinea">ASISTENTE VIRTUAL</p>
+                    <h2>¿Qué estás buscando?</h2>
+                    <p>Puedo ayudarte a encontrar productos electrónicos, revisar precios y consultar sus especificaciones.</p>
+                    <div class="sugerencias" aria-label="Consultas sugeridas">
+                        <button class="sugerencia" type="button" data-mensaje="¿Qué productos tienen disponibles?">Ver productos disponibles</button>
+                        <button class="sugerencia" type="button" data-mensaje="Busco un producto por menos de 300 soles">Buscar por precio</button>
+                    </div>
+                </div>
+                <div class="mensajes" id="mensajes"></div>
+            </section>
+
+            <form class="formulario" id="formulario-chat">
+                <label class="solo-lectores" for="mensaje">Escribe tu consulta</label>
+                <textarea id="mensaje" name="mensaje" rows="1" maxlength="1000" placeholder="Pregunta por un producto..." required></textarea>
+                <button class="boton-enviar" id="boton-enviar" type="submit" aria-label="Enviar mensaje">
+                    <span aria-hidden="true">↑</span>
+                </button>
+            </form>
+            <p class="nota">Respuestas basadas en el catálogo de StoreFinal.</p>
+        </main>
+        <script type="module" src="/app.js"></script>
+    </body>
+</html>
